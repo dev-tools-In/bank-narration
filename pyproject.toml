@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "bank-narration"
-version = "0.1.0"
+version = "0.2.0"
 description = "Turn Indian bank statement narrations (UPI, NEFT, RTGS, IMPS, NACH) into payee, VPA, IFSC and reference fields."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -25,7 +25,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/dev-tools-In/bank-narration"
+Homepage = "https://bank-narration.vijaymisal.tech"
+Repository = "https://github.com/dev-tools-In/bank-narration"
 Issues = "https://github.com/dev-tools-In/bank-narration/issues"
 Changelog = "https://github.com/dev-tools-In/bank-narration/blob/main/CHANGELOG.md"
 Funding = "https://github.com/sponsors/vjymisal0"

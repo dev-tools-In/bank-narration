@@ -53,8 +53,8 @@ parse("NEFT/MB/AXOMB40002200544/ASHA RAO").reference  # "AXOMB40002200544"
 | `note` | The payer's remark |
 | `is_reversal` | `True` when the narration marks a reversal |
 
-`n.to_dict()` returns all of them as a dictionary. Text that is not recognised is not an error: every field
-except `raw` is then empty.
+`n.to_dict()` returns all of them as a dictionary. Text that is not recognised is not an error:
+`channel` is then `None`. `direction` can still be set, because opening words such as `TO TRANSFER` give it.
 
 With pandas:
 
@@ -71,7 +71,9 @@ bank-narration --csv statement.csv --column Narration -o parsed.csv
 ```
 
 The second command keeps your columns and adds `narration_channel`, `narration_counterparty` and so on. The
-header must be on the first line of the file, so remove any account details above it.
+header must be on the first line of the file, so remove any account details above it. A row with more cells than
+the header is an error, and nothing is written. The usual cause is a comma in a value without quotes, such as
+`1,200.00`. Empty cells after the last column are dropped.
 
 ## Supported layouts
 
@@ -86,7 +88,7 @@ header must be on the first line of the file, so remove any account details abov
 Other banks that use one of these layouts work too.
 
 Banks do not publish these layouts. They were collected from public samples, so your bank may use one that is
-missing or slightly different. ATM, cheque, charge and interest entries only get a `channel`.
+missing or slightly different. ATM, cheque, charge and interest entries get a `channel`, but no counterparty or reference.
 
 A counterparty name that contains the separator, such as `A-ONE TRADERS` in an HDFC NEFT line, can come out
 shortened or empty.

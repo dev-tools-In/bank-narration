@@ -30,6 +30,13 @@ def _add_columns(source: TextIO, target: TextIO, column: str) -> None:
     for row in rows:
         if not row:
             continue
+        while len(row) > len(header) and not row[-1].strip():
+            row.pop()
+        if len(row) > len(header):
+            raise ValueError(
+                f"line {rows.line_num} has {len(row)} cells, but the header has {len(header)}: "
+                "put quotes around any value that contains a comma"
+            )
         row += [""] * (len(header) - len(row))
         found = parse(row[at]).to_dict()
         out.writerow(row + ["" if found[name] is None else found[name] for name in _COLUMNS])

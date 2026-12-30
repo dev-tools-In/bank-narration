@@ -47,6 +47,33 @@ def test_bad_csv_leaves_the_output_alone(tmp_path: Path, capsys: pytest.CaptureF
     assert main(["--csv", str(tmp_path / "missing.csv")]) == 1
 
 
+@pytest.mark.parametrize("to_file", [True, False])
+def test_row_with_more_cells_than_the_header_is_an_error(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], to_file: bool
+) -> None:
+    source, target = tmp_path / "in.csv", tmp_path / "out.csv"
+    source.write_text(
+        f"Date,Narration,Amount\n01/01/26,{UPI},40.00\n02/01/26,{UPI},1,200.00\n", encoding="utf-8"
+    )
+    target.write_text("keep", encoding="utf-8")
+    assert main(["--csv", str(source), *(["-o", str(target)] if to_file else [])]) == 1
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert "line 3 has 4 cells, but the header has 3" in err
+    assert target.read_text(encoding="utf-8") == "keep"
+
+
+def test_empty_cells_after_the_last_column_are_dropped(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    source = tmp_path / "in.csv"
+    source.write_text(f"Date,Narration\n01/01/26,{UPI},, \n02/01/26\n", encoding="utf-8")
+    assert main(["--csv", str(source)]) == 0
+    rows = list(csv.DictReader(capsys.readouterr().out.splitlines()))
+    assert [row["narration_channel"] for row in rows] == ["UPI", ""]
+    assert all(None not in row for row in rows)
+
+
 @pytest.mark.parametrize("args", [[], ["x", "--csv", "y"], ["x", "-o", "y"]])
 def test_needs_one_input(args: list[str]) -> None:
     with pytest.raises(SystemExit):

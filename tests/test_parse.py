@@ -282,6 +282,8 @@ UNCLEAR: list[tuple[str, dict[str, Any]]] = [
     (f"UPI/{RRN}/ASHA", upi()),
     ("POS SETTLEMENT CR-PINELABS", {}),
     ("TRANSFER TO 4897691162093", {}),
+    # The opening words give the direction, even when the rest is unknown.
+    ("TO TRANSFER-SOMETHING ELSE", {"direction": "debit"}),
     ("SOMETHING ELSE", {}),
     ("", {}),
 ]
