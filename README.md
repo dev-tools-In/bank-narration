@@ -97,6 +97,18 @@ Found a layout that is missing or wrong? [Open an issue](https://github.com/dev-
 with the narration. **Replace names, UPI IDs, account numbers and reference numbers first**, keeping the same
 length and separators.
 
+## Development
+
+```sh
+pip install -e . pytest mypy ruff
+pytest
+ruff check . && ruff format --check . && mypy
+```
+
+To release, set the new version in `pyproject.toml` and `src/bank_narration/__init__.py`, add a section for it to
+`CHANGELOG.md` and merge to `main`. Then push a matching `vX.Y.Z` tag. The release workflow runs the tests, publishes to
+PyPI and creates the GitHub release.
+
 ## License
 
 MIT
